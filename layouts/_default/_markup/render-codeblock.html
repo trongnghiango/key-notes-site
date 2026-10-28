@@ -1,7 +1,17 @@
-{{/* Hugo Code Block Render Hook with Modern Header */}}
+{{/* Hugo Code Block Render Hook with Modern Notion-Style Card Header */}}
 <div class="code-block-wrapper" data-code="{{ .Inner | safeJS }}" {{ with .Type }}data-lang="{{ . }}"{{ end }}>
   <div class="code-block-header">
-    <span class="code-lang-label">{{ with .Type }}{{ . | upper }}{{ else }}CODE{{ end }}</span>
+    <span class="code-lang-label">{{ with .Type }}{{ . | lower }}{{ else }}text{{ end }}</span>
+    <div class="code-block-actions">
+      <button class="code-action-btn wrap-code-button" type="button" aria-label="Toggle word wrap" title="Tự động xuống dòng (Toggle word wrap)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-wrap"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+      </button>
+      <button class="code-action-btn copy-code-button" type="button" aria-label="Copy code to clipboard" title="Sao chép mã (Copy code)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-copy"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      </button>
+    </div>
   </div>
-  {{ highlight .Inner .Type .Options }}
+  <div class="code-content-container">
+    {{ highlight .Inner .Type .Options }}
+  </div>
 </div>

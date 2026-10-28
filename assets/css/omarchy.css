@@ -6,6 +6,8 @@
 :root {
   /* FONT CŨ ĐẶC TRƯNG CỦA KAKA NOTES: Toàn bộ dùng Iosevka Monospace */
   --font-family: 'Iosevka', monospace;
+  /* FONT LẬP TRÌNH CHUYÊN BIỆT: Hiển thị mượt mà code, unicode box-drawing và diagram */
+  --font-code: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* LIGHT MODE (Màu giấy đọc sách tự nhiên + Xanh rêu đậm) */
   --bg: #fafbf8;
@@ -291,60 +293,138 @@ hr {
   font-size: 0.88rem;
 }
 
-/* --- CODE BLOCKS --- */
+/* --- CODE BLOCKS (NOTION-STYLE CARD & SEAMLESS BOX-DRAWING) --- */
 code {
-  font-size: 0.98em;
+  font-family: var(--font-code);
+  font-size: 0.92em;
   background-color: var(--bg-code);
   border: 1px solid var(--border);
-  padding: 3px 6px;
+  padding: 2px 6px;
   border-radius: 4px;
 }
 
-pre {
-  font-size: 0.98rem;
-  line-height: 1.6;
-  background-color: var(--bg-code) !important;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 12px 14px;
-  overflow-x: auto;
-  margin: 1.2rem 0;
+.code-block-wrapper {
+  position: relative;
+  background-color: #141c18;
+  border: 1px solid #233329;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 1.6rem 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 
-pre code {
+html.dark .code-block-wrapper {
+  background-color: #0c1512;
+  border-color: #26382e;
+}
+
+.code-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.code-lang-label {
+  font-family: var(--font-code);
+  font-size: 0.76rem;
+  line-height: 1;
+  color: #94a3b8;
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: lowercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.code-block-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.code-action-btn {
+  background: transparent;
+  border: none;
+  color: #8fa093;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.code-action-btn:hover {
+  color: #e2e8f0;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.code-action-btn.active {
+  color: #549e6a;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.code-action-btn.copied {
+  color: #549e6a;
+}
+
+.code-action-btn svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.code-block-wrapper .highlight,
+.code-block-wrapper pre {
+  margin: 0 !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.code-block-wrapper pre {
+  padding: 14px 16px !important;
+  overflow-x: auto;
+  font-family: var(--font-code) !important;
+  font-size: 0.94rem !important;
+  line-height: 1.45 !important;
+  color: #f8f8f2 !important;
+}
+
+.code-block-wrapper pre code,
+.code-block-wrapper pre span {
+  font-family: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
   background-color: transparent !important;
   border: 0;
   padding: 0;
 }
 
-.code-block-wrapper {
-  position: relative;
-  margin: 1.2rem 0;
+/* Word-wrap toggle mode */
+.code-block-wrapper.is-wrapped pre {
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
 }
 
-.code-block-wrapper pre {
-  margin: 0;
-}
-
-.copy-code-button {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  background: var(--bg-surface);
+/* Fallback cho trường hợp pre trần (không qua render hook) */
+pre:not(.code-block-wrapper pre) {
+  font-family: var(--font-code);
+  font-size: 0.94rem;
+  line-height: 1.45;
+  background-color: #0c1512 !important;
+  color: #f8f8f2 !important;
   border: 1px solid var(--border);
-  color: var(--text-muted);
-  border-radius: 4px;
-  padding: 3px 7px;
-  font-size: 0.72rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.copy-code-button:hover {
-  color: var(--text);
-  border-color: var(--accent);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 1.4rem 0;
 }
 
 /* --- TOC --- */
