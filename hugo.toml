@@ -45,7 +45,7 @@ pagination.pagerSize = 5
 [params]
   mainSections = ["posts"]
   abbrDateFmt = "Jan 02"
-  author = "Trọng Nghĩa (Kaka)"
+  author = "Kaka"
   brandIconFile = "images/brandIcon.svg"
   dateFmt = "2006-01-02"
   subtitle = "Ghi chép kiến thức, lập trình & công nghệ"

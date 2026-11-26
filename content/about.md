@@ -1,10 +1,10 @@
 ---
 title: "Về tác giả & Kaka Notes"
-description: "Đôi dòng về Trọng Nghĩa (Kaka) — hành trình từ dân Điện tử, tự học coding, đào sâu Linux và trở thành Backend Developer."
+description: "Đôi dòng về Kaka — hành trình từ dân Điện tử, tự học coding, đào sâu Linux và trở thành Backend Developer."
 layout: default
 ---
 
-Xin chào, mình là **Trọng Nghĩa** (thường được bạn bè gọi là **Kaka**).
+Xin chào, mình là **Kaka**.
 
 Mình không phải là người học bài bản về "Khoa học máy tính" hay "Kỹ sư phần mềm" ngay từ đầu. Mình xuất thân từ chuyên ngành **Điện tử**, rồi tự mày mò học lập trình, tự nghiên cứu hệ điều hành **Linux** và dần gắn bó với công việc của một **Backend Developer**.
 
