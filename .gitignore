@@ -35,3 +35,8 @@ resources/_gen/
 node_modules/
 .pnpm-debug.log*
 
+# Local secrets (API token, account id...) — chỉ commit file .example
+vars.env
+.env
+.env.local
+

@@ -8,7 +8,8 @@
     "dev": "hugo server -D",
     "build": "hugo --gc --minify",
     "preview": "wrangler pages dev public",
-    "deploy": "hugo --gc --minify && wrangler pages deploy public --project-name=notes-ciquan"
+    "deploy": "hugo --gc --minify && wrangler pages deploy public --project-name=notes-ciquan",
+    "deploy:env": "bash -c 'set -a; source ./vars.env; set +a; pnpm deploy'"
   },
   "devDependencies": {
     "wrangler": "^4.152.0"
